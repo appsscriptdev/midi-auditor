@@ -1,0 +1,48 @@
+name: Release macOS Apps
+
+on:
+  push:
+    tags:
+      - "v*"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  package-release:
+    name: Package & Publish macOS Apps
+    runs-on: macos-15
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Run Unit Test Suites
+        run: swift test
+
+      - name: Build & Sign App Bundles
+        run: |
+          chmod +x ./Scripts/bundle_app.sh ./Scripts/bundle_easy_control_app.sh
+          ./Scripts/bundle_app.sh
+          ./Scripts/bundle_easy_control_app.sh
+
+      - name: Create Release Zips & Checksums
+        run: |
+          VERSION_TAG="${GITHUB_REF_NAME:-v1.0.0}"
+          AUDITOR_ZIP="Midi-Auditor-macOS-${VERSION_TAG}.zip"
+          EASY_ZIP="Easy-Control-Edit-macOS-${VERSION_TAG}.zip"
+          ditto -c -k --sequesterRsrc --keepParent "Midi Auditor.app" "${AUDITOR_ZIP}"
+          ditto -c -k --sequesterRsrc --keepParent "Easy Control Edit.app" "${EASY_ZIP}"
+          shasum -a 256 "${AUDITOR_ZIP}" "${EASY_ZIP}" > SHA256SUMS.txt
+          echo "AUDITOR_ZIP=${AUDITOR_ZIP}" >> "$GITHUB_ENV"
+          echo "EASY_ZIP=${EASY_ZIP}" >> "$GITHUB_ENV"
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          generate_release_notes: true
+          files: |
+            ${{ env.AUDITOR_ZIP }}
+            ${{ env.EASY_ZIP }}
+            SHA256SUMS.txt
