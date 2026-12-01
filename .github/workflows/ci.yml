@@ -19,13 +19,11 @@ jobs:
           xcodebuild -version
           swift --version
 
-      - name: Run Unit Test Suites
+      - name: Run Unit Test Suite
         run: swift test
 
       - name: Verify App Bundle Packaging
         run: |
-          chmod +x ./Scripts/bundle_app.sh ./Scripts/bundle_easy_control_app.sh
+          chmod +x ./Scripts/bundle_app.sh
           ./Scripts/bundle_app.sh
-          ./Scripts/bundle_easy_control_app.sh
           codesign --verify --verbose "Midi Auditor.app"
-          codesign --verify --verbose "Easy Control Edit.app"

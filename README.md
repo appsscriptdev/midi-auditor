@@ -99,9 +99,9 @@ swift test
 
 ---
 
-## Companion App Included: Easy Control Edit
+## Related Project
 
-This Swift package also includes **`Easy Control Edit`** (`./Scripts/bundle_easy_control_app.sh`), a native Apple Silicon (`arm64`) CoreMIDI hardware EEPROM configuration studio and protocol reference for the **WORLDE EasyControl.9** controller. See [**EASY_CONTROL_EDIT_GUIDE.md**](EASY_CONTROL_EDIT_GUIDE.md) for the complete reverse-engineered wire protocol and 222-byte scene memory map.
+For a dedicated native Apple Silicon (`arm64`) EEPROM configuration studio for the **WORLDE EasyControl.9** controller, see [**Easy Control Edit**](https://github.com/appsscriptdev/worlde-easycontrol-edit).
 
 ---
 

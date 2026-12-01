@@ -12,6 +12,9 @@ xcuserdata/
 *.xcscmblueprint
 *.xccheckout
 
+# Separate standalone repository workspace
+EasyControlEdit/
+
 # Locally packaged app bundles & archives (published via GitHub Releases)
 *.app/
 *.zip
