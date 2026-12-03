@@ -24,7 +24,12 @@ flowchart LR
 
 ## Download & Installation
 
-### Option 1: Download Pre-Built macOS App
+### Option 1: Install via Homebrew
+```sh
+brew install --cask appsscriptdev/tap/midi-auditor
+```
+
+### Option 2: Download Pre-Built macOS App
 1. Download **`Midi-Auditor-macOS-v1.0.0.zip`** from the [**Latest Release**](https://github.com/appsscriptdev/midi-auditor/releases/latest).
 2. Unzip and drag **`Midi Auditor.app`** to `/Applications`.
 3. **First Launch Note**: Because MIDI Auditor is open-source and ad-hoc signed rather than notarized with a paid Apple Developer ID, right-click **`Midi Auditor.app` → Open** on first launch (or clear the download quarantine flag in Terminal):
@@ -32,7 +37,7 @@ flowchart LR
    xattr -cr "/Applications/Midi Auditor.app"
    ```
 
-### Option 2: Build from Source
+### Option 3: Build from Source
 Requires macOS 14.0+ and Xcode 16+ / Swift 6.0+:
 ```sh
 git clone https://github.com/appsscriptdev/midi-auditor.git
